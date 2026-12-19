@@ -29,7 +29,7 @@ def set_page_bg(image_url):
 
 # നിങ്ങളുടെ ബാക്ക്ഗ്രൗണ്ട് ചിത്രത്തിന്റെ GitHub Raw URL ഇവിടെ നൽകുക
 set_page_bg(
-    "https://raw.githubusercontent.com/നിങ്ങളുടെ-username/Secret-Santa/main/file_00000000abc8211abc268fe41b20954.png"
+    "https://raw.githubusercontent.com/renault2ooo9999-ui/Secret-Santa/refs/heads/main/file_00000000beb08208a0900dd5d13e4617.png"
 )
 
 st.title("🎄 Secret Santa Game 🎅")
