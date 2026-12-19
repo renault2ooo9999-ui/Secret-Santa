@@ -1,7 +1,9 @@
 import random
 import streamlit as st
 
-st.title("Secret Santa Game")
+st.title(
+    "Secret Santa Game"
+)
 
 if "members" not in st.session_state:
     st.session_state.members = [
@@ -13,6 +15,19 @@ if "members" not in st.session_state:
         "Unnikutty",
         "Meenu",
     ]
+
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background-image: url('https://images.unsplash.com/photo-1606869608246-ee7673c6665b?auto=format&fit=crop&q=80');
+        background-size: cover;
+        background-position: center;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 name = st.selectbox("Select your name", st.session_state.members)
 
