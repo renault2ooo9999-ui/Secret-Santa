@@ -27,7 +27,7 @@ def set_png_as_page_bg(png_file):
 
 
 # ബാക്ക്ഗ്രൗണ്ട് ഇമേജ് സെറ്റ് ചെയ്യുന്നു
-set_png_as_page_bg('YOUR_BG_IMAGE.png')
+set_png_as_page_bg('file_00000000beb08208a0900dd5d13e4617.png')
 
 st.title('🎄 Secret Santa Game 🎅')
 
@@ -53,7 +53,7 @@ if st.button('Draw Names'):
     st.success(f'Hi {name}, your Secret Santa pick is: {santa}')
 
     # സാന്താ ഇമേജ് ഡിസ്പ്ലേ ചെയ്യുന്നു
-    santa_img_base64 = get_base64_of_bin_file('file_00000000beb08208a0900dd5d13e4617.png')
+    santa_img_base64 = get_base64_of_bin_file('file_0000000040ac8211abc268fe41b20954.png')
     st.markdown(
         f'<img'
         f' src="data:image/png;base64,{santa_img_base64}" width="300">'
