@@ -53,7 +53,7 @@ if st.button('Draw Names'):
     st.success(f'Hi {name}, your Secret Santa pick is: {santa}')
 
     # സാന്താ ഇമേജ് ഡിസ്പ്ലേ ചെയ്യുന്നു
-    santa_img_base64 = get_base64_of_bin_file('YOUR_SANTA_IMAGE.png')
+    santa_img_base64 = get_base64_of_bin_file('file_00000000beb08208a0900dd5d13e4617.png')
     st.markdown(
         f'<img'
         f' src="data:image/png;base64,{santa_img_base64}" width="300">'
