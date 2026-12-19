@@ -1,53 +1,64 @@
+
+import base64
 import random
 import streamlit as st
 
-# Custom styling for Christmas theme
-st.markdown(
-    """
+
+def get_base64_of_bin_file(bin_file):
+  with open(bin_file, 'rb') as f:
+    data = f.read()
+  return base64.b64encode(data).decode()
+
+
+def set_png_as_page_bg(png_file):
+  bin_str = get_base64_of_bin_file(png_file)
+  page_bg_img = f"""
     <style>
-    .stApp {
-        background-color: #0b251a;
-        background-image: url('https://images.unsplash.com/photo-1606869608246-ee7673c6665b?auto=format&fit=crop&q=80');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-    }
-    h1 {
-        color: #d42426 !important;
-        font-family: 'Courier New', Courier, monospace;
-        text-shadow: 2px 2px 4px #000000;
-        text-align: center;
-    }
+    .stApp {{
+    background-image: url("data:image/png;base64,{bin_str}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    }}
     </style>
-    """,
-    unsafe_allow_html=True,
-)
+    """
+  st.markdown(page_bg_img, unsafe_allow_html=True)
 
-st.title("🎄 Secret Santa Game 🎄")
 
-if "members" not in st.session_state:
-    st.session_state.members = [
-        "Ponnu",
-        "Kuttuzz",
-        "Kuttappey",
-        "Ajay",
-        "Unni",
-        "Unnikutty",
-        "Meenu"
-    ]
+# ബാക്ക്ഗ്രൗണ്ട് ഇമേജ് സെറ്റ് ചെയ്യുന്നു
+set_png_as_page_bg('YOUR_BG_IMAGE.png')
 
-name = st.selectbox("Select your name", st.session_state.members)
+st.title('🎄 Secret Santa Game 🎅')
 
-if st.button("Draw Names"):
-    remaining = [m for m in st.session_state.members if m != name]
-    if remaining:
-        santa = random.choice(remaining)
-        st.balloons()
-        st.success(f"Hi {name}, your Secret Santa pick is: {santa}")
-        st.image(
-            "https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&q=80",
-            width=300
-        )
-    else:
-        st.warning("Not enough members to draw.")
-        
+if 'members' not in st.session_state:
+  st.session_state.members = [
+      'Ponnu',
+      'Kuttuzz',
+      'Kuttappey',
+      'Ajay',
+      'Unni',
+      'Unnikutty',
+      'Meenu',
+  ]
+
+name = st.selectbox('Select your name', st.session_state.members)
+
+remaining = [m for m in st.session_state.members if m != name]
+
+if st.button('Draw Names'):
+  if remaining:
+    santa = random.choice(remaining)
+    st.balloons()
+    st.success(f'Hi {name}, your Secret Santa pick is: {santa}')
+
+    # സാന്താ ഇമേജ് ഡിസ്പ്ലേ ചെയ്യുന്നു
+    santa_img_base64 = get_base64_of_bin_file('YOUR_SANTA_IMAGE.png')
+    st.markdown(
+        f'<img'
+        f' src="data:image/png;base64,{santa_img_base64}" width="300">'
+        ' style="display:block; margin:auto;" />',
+        unsafe_allow_html=True,
+    )
+  else:
+    st.warning('Not enough members to draw.')
